@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A CPU Scheduling Simulator for Round Robin and SRTF algorithms.">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        
+        <section id="input-section" class="glass-panel active">
+            <h1 class="gradient-text">CPU Scheduling Simulator</h1>
+            <p class="subtitle">Round Robin & SRTF Analysis</p>
+
+            
+            <div class="test-cases-section">
+                <p class="test-cases-label">📋 Load Test Case:</p>
+                <div class="test-case-buttons">
+                    <button type="button" id="load-normal-case" class="test-case-btn">Normal Case</button>
+                    <button type="button" id="load-behavior-case" class="test-case-btn">Behavior Case</button>
+                    <button type="button" id="load-invalid-case" class="test-case-btn">Invalid Case</button>
+                </div>
+            </div>
+
+            <div class="divider">or</div>
+
+            <div id="initial-input">
+                <div class="input-group">
+                    <label for="num-processes">Number of Processes</label>
+                    <input type="number" id="num-processes" min="1" max="10" placeholder="enter num > 0" required>
+                </div>
+                <div class="input-group">
+                    <label for="time-quantum">Time Quantum (for RR)</label>
+                    <input type="number" id="time-quantum" min="1" placeholder="enter num > 0" required>
+                </div>
+                <button id="generate-table-btn" class="primary-btn">Generate Table</button>
+            </div>
+
+            <div id="process-table-container" class="hidden">
+                <form id="process-form">
+                    <div class="table-responsive">
+                        <table class="process-table">
+                            <thead>
+                                <tr>
+                                    <th>Process ID</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="process-tbody">
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-buttons">
+                        <button type="button" id="reset-btn" class="secondary-btn">🔄 Reset</button>
+                        <button type="submit" id="run-btn" class="primary-btn">Run Simulation</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        
+        <section id="output-section" class="hidden glass-panel output-panel">
+            <div class="header-output">
+                <h2 class="gradient-text">Simulation Results</h2>
+                <button id="reply-btn" class="primary-btn reply-btn">Run Another Simulation</button>
+            </div>
+
+            <div class="results-grid">
+                
+                <div class="result-card">
+                    <h3>Round Robin (RR)</h3>
+                    <div class="table-responsive">
+                        <table class="result-table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>AT</th>
+                                    <th>BT</th>
+                                    <th>WT</th>
+                                    <th>TAT</th>
+                                    <th>RT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rr-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="averages" id="rr-averages"></div>
+                    <div class="gantt-container">
+                        <h4>Gantt Chart</h4>
+                        <div class="gantt-chart" id="rr-gantt"></div>
+                    </div>
+                </div>
+
+                
+                <div class="result-card">
+                    <h3>Shortest Remaining Time First (SRTF)</h3>
+                    <div class="table-responsive">
+                        <table class="result-table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>AT</th>
+                                    <th>BT</th>
+                                    <th>WT</th>
+                                    <th>TAT</th>
+                                    <th>RT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="srtf-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="averages" id="srtf-averages"></div>
+                    <div class="gantt-container">
+                        <h4>Gantt Chart</h4>
+                        <div class="gantt-chart" id="srtf-gantt"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
